@@ -1,0 +1,21 @@
+.DS_Store
+node_modules/
+.vercel/
+
+# Local dev state — the served build stamps its own asset URLs
+.push-state
+.claude/
+scripts/push-to-safari.sh
+scripts/__pycache__/
+
+# Raw working material the scripts consume, not used by the site (kept local only).
+# 70MB of source renders and reference shots; the built assets ship in assets/.
+App screens/
+Editor UI/
+Refeerence Screenshots/
+Images for the gallery/
+Testimonials - profile pcitures/
+arcut_color_system.jpg
+arcut_typography_system_colored.jpg
+arcut_typography_system_specificiations.jpg
+Arcut logo copy.png

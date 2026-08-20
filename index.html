@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ar/Cut — Automatic highlight cutting for streamers</title>
+<meta name="description" content="Ar/Cut watches your full stream, finds the moments worth posting, and returns them edited and formatted for every platform.">
+
+<link rel="icon" href="assets/arcut-logo.png">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1787241529">
+</head>
+<body>
+
+<!-- Pointer ribbon. Sits above everything and is never interactive;
+     the module bails out on touch and on reduced-motion. -->
+<canvas class="cursor-trail" id="cursorTrail" aria-hidden="true"></canvas>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="Ar/Cut home">
+    <img src="assets/arcut-logo.png" alt="Ar/Cut">
+  </a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="#process">Process</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a href="#start" class="btn btn--primary nav__cta">Contact us</a>
+  <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO =================
+     The Unicorn Studio scene carries the headline type on the left,
+     so the H1 exists for assistive tech and search only. -->
+<section class="hero">
+  <h1 class="sr-only">Edit Less. Grow More. Automatic highlight cutting for streamers.</h1>
+
+  <div class="hero__grid">
+    <div class="hero__scene" aria-hidden="true">
+      <div class="hero__fallback"></div>
+      <!-- Local copy of Unicorn Studio project 41qB9jURFGZ8V5an3u7W so the headline
+           text is editable here instead of only in the hosted scene. -->
+      <div class="us-embed" data-us-project-src="assets/hero-scene.json?v=1787241529" data-us-scale="1" data-us-dpi="1.5" data-us-fps="60"></div>
+    </div>
+
+    <div class="hero__device" aria-hidden="true">
+      <img class="hero__laptop" src="assets/hero-laptop.webp?v=1787241529" alt=""
+           width="2114" height="1730" fetchpriority="high" decoding="async">
+    </div>
+  </div>
+
+  <div class="hero__cta">
+    <a href="#start" class="btn btn--primary btn--lg">Get started for free</a>
+    <p class="hero__note">No credit card required</p>
+  </div>
+</section>
+
+<!-- ================= PLATFORM STRIP ================= -->
+<section class="strip-band">
+  <div class="wrap">
+    <p class="strip__label">Works with</p>
+    <ul class="strip__list">
+      <li>Twitch VODs</li><li>YouTube Live</li><li>Kick</li><li>OBS recordings</li><li>MP4 · MOV · MKV</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= CUT 01 ================= -->
+<div class="cut cut--lr" style="--cut-angle:-2.1deg"><span class="cut__line"></span></div>
+
+<!-- ================= PROCESS ================= -->
+<section class="section" id="process">
+  <div class="wrap">
+    <header class="head head--center">
+      <img src="assets/arcut-logo.png" alt="" class="head__mark">
+      <h2 class="h2 reveal-clip">Your stream. Instantly transformed.</h2>
+      <p class="lede">See how the engine analyses hours of footage, detects the best moments, and turns them into ready-to-post highlights.</p>
+    </header>
+
+    <figure class="shot" data-parallax>
+      <div class="shot__bar"><span></span><span></span><span></span><em>ar/cut — session_04.mp4</em></div>
+      <img class="shot__img" src="assets/app-shot-wide.webp?v=1787241529" alt="The Ar/Cut Studio: a stream dropped in, with clips detected and ready to edit"
+           width="2224" height="1251" loading="lazy" decoding="async">
+    </figure>
+
+    <ol class="steps">
+      <li class="step">
+        <p class="step__num">01</p>
+        <h3 class="h3">AI scans your entire stream</h3>
+        <p class="body">Reactions, action spikes, silence gaps and scene changes get marked as the file processes.</p>
+        <div class="viz viz--wave" aria-hidden="true">
+          <div class="wave"></div><span class="scanline"></span>
+        </div>
+      </li>
+      <li class="step">
+        <p class="step__num">02</p>
+        <h3 class="h3">Best moments are ranked</h3>
+        <p class="body">Every segment is scored on energy, emotion and pacing, then sorted by how well it will travel.</p>
+        <div class="viz viz--rank" aria-hidden="true">
+          <div class="rank"><span class="rank__bar" style="--w:92%"></span><em>92</em></div>
+          <div class="rank"><span class="rank__bar" style="--w:78%"></span><em>78</em></div>
+          <div class="rank"><span class="rank__bar" style="--w:61%"></span><em>61</em></div>
+          <div class="rank"><span class="rank__bar" style="--w:34%"></span><em>34</em></div>
+        </div>
+      </li>
+      <li class="step">
+        <p class="step__num">03</p>
+        <h3 class="h3">Clips are cut and formatted</h3>
+        <p class="body">Dead air removed, framing corrected, and every clip rendered in the ratio each platform wants.</p>
+        <div class="viz viz--ratio" aria-hidden="true">
+          <div class="ratio ratio--16x9"><span>16:9</span></div>
+          <div class="ratio ratio--9x16"><span>9:16</span></div>
+          <div class="ratio ratio--1x1"><span>1:1</span></div>
+        </div>
+      </li>
+      <li class="step">
+        <p class="step__num">04</p>
+        <h3 class="h3">Publish and grow</h3>
+        <p class="body">Download instantly or send straight to your channels. One stream becomes a week of posts.</p>
+        <div class="viz viz--export" aria-hidden="true">
+          <div class="exp"><i></i>clip_01_youtube.mp4</div>
+          <div class="exp"><i></i>clip_02_shorts.mp4</div>
+          <div class="exp"><i></i>clip_03_tiktok.mp4</div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= CUT 02 ================= -->
+<div class="cut cut--rl" style="--cut-angle:2.6deg"><span class="cut__line"></span></div>
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+  <div class="wrap">
+    <header class="head head--center">
+      <p class="eyebrow">Inside the engine</p>
+      <h2 class="h2 reveal-clip">Built for people who stream more than they edit</h2>
+    </header>
+
+    <div class="fslider" data-fslider>
+      <div class="fslider__track" data-fslider-track tabindex="0" role="group" aria-label="Feature cards, scrollable">
+
+        <article class="fcard">
+          <span class="fcard__glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 28V20M13 33V15M20 30V18M27 36V12M34 26V22"/>
+              <path d="M40 8l1.6 4.4L46 14l-4.4 1.6L40 20l-1.6-4.4L34 14l4.4-1.6z"/>
+            </svg>
+          </span>
+          <span class="fcard__idx">01</span>
+          <h3 class="h3">Smart highlight detection</h3>
+          <p class="body">Audio peaks, chat velocity and on-screen motion are read together, so a quiet clutch play counts as much as a loud one.</p>
+        </article>
+
+        <article class="fcard">
+          <span class="fcard__glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="14" width="42" height="20" rx="3"/>
+              <path d="M30 12v24" stroke-dasharray="3 4"/>
+              <path d="M26.8 11h6.4L30 15.2z" fill="currentColor" stroke="none"/>
+              <path d="M26.8 37h6.4L30 32.8z" fill="currentColor" stroke="none"/>
+              <path d="M9 20v8M15 20v8" opacity=".45"/>
+            </svg>
+          </span>
+          <span class="fcard__idx">02</span>
+          <h3 class="h3">Automatic clip cutting</h3>
+          <p class="body">In and out points land on the beat of the moment, not on a fixed thirty-second window.</p>
+        </article>
+
+        <article class="fcard">
+          <span class="fcard__glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="15" width="22" height="18" rx="3"/>
+              <rect x="30" y="7" width="14" height="34" rx="3"/>
+              <circle cx="15" cy="24" r="3"/>
+              <circle cx="37" cy="24" r="3"/>
+            </svg>
+          </span>
+          <span class="fcard__idx">03</span>
+          <h3 class="h3">Multi-platform formatting</h3>
+          <p class="body">One render pass produces YouTube, Shorts and TikTok versions with the subject kept in frame.</p>
+        </article>
+
+        <article class="fcard">
+          <span class="fcard__glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 5L16 27h9l-3 16 15-23h-9z"/>
+              <path d="M9 15H3M7 24H1M9 33H3"/>
+            </svg>
+          </span>
+          <span class="fcard__idx">04</span>
+          <h3 class="h3">Fast processing engine</h3>
+          <p class="body">A six-hour stream is scanned and cut in under ten minutes on average.</p>
+        </article>
+
+        <article class="fcard">
+          <span class="fcard__glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="10" width="40" height="28" rx="4"/>
+              <path d="M14 17v14"/>
+              <path d="M21 17v14" opacity=".7"/>
+              <path d="M28 17v14" opacity=".45" stroke-dasharray="2 4"/>
+              <path d="M35 17v14" opacity=".28" stroke-dasharray="1 5"/>
+            </svg>
+          </span>
+          <span class="fcard__idx">05</span>
+          <h3 class="h3">Blur tool</h3>
+          <p class="body">Mask a browser tab, a DM or a face before export. The mask tracks the region through the clip.</p>
+        </article>
+
+        <article class="fcard">
+          <span class="fcard__glyph" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="9" width="40" height="30" rx="4"/>
+              <path d="M4 32l10-9 7 6"/>
+              <circle cx="14" cy="18" r="2.5"/>
+              <path d="M35 13l1.3 3.7 3.7 1.3-3.7 1.3L35 23l-1.3-3.7-3.7-1.3 3.7-1.3z"/>
+            </svg>
+          </span>
+          <span class="fcard__idx">06</span>
+          <h3 class="h3">Preview generator</h3>
+          <p class="body">Thumbnail candidates are pulled from the strongest frame of each clip, ready to swap.</p>
+        </article>
+
+      </div>
+
+      <div class="fslider__ctrl">
+        <button class="farrow" type="button" data-fslider-prev aria-label="Previous feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5L7.5 12l7 7"/></svg>
+        </button>
+        <div class="fslider__dots" data-fslider-dots aria-label="Feature slides"></div>
+        <button class="farrow" type="button" data-fslider-next aria-label="Next feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUT 03 ================= -->
+<div class="cut cut--lr" style="--cut-angle:1.5deg"><span class="cut__line"></span></div>
+
+<!-- ================= BENEFITS ================= -->
+<section class="section section--benefits" id="benefits">
+  <div class="aura aura--wide" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="head head--center">
+      <h2 class="h2 h2--display reveal-clip">Stop editing. Start growing.</h2>
+      <p class="lede">Turn long streams into high-performing highlights without spending hours in an editor.</p>
+    </header>
+
+    <div class="drift-wall-frame">
+      <div class="drift-wall" data-drift-wall aria-label="Drifting wall of highlights" role="group">
+        <div class="drift-wall__plane" data-drift-plane></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUT 04 ================= -->
+<div class="cut cut--rl" style="--cut-angle:-1.8deg"><span class="cut__line"></span></div>
+
+<!-- ================= PRICING ================= -->
+<section class="section" id="pricing">
+  <div class="wrap">
+    <header class="head head--center">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h2 reveal-clip">Simple pricing for streamers</h2>
+      <p class="lede">Start free. Move up when your upload hours do.</p>
+    </header>
+
+    <div class="grid grid--3 plans">
+      <article class="plan">
+        <h3 class="plan__name">Free</h3>
+        <p class="plan__price"><b>$0</b><span>/month</span></p>
+        <p class="plan__note">For trying it on one stream.</p>
+        <ul class="plan__list">
+          <li class="on">AI highlight creation</li>
+          <li class="on">Basic video cropping</li>
+          <li class="on">720p export</li>
+          <li class="on">60 minutes processing per month</li>
+          <li class="off">Preview generator</li>
+          <li class="off">Blur tool</li>
+          <li class="off">Multi-format export</li>
+        </ul>
+        <a href="#start" class="btn btn--ghost btn--full">Get started</a>
+      </article>
+
+      <article class="plan plan--pro">
+        <span class="plan__flag">Most popular</span>
+        <h3 class="plan__name">Pro</h3>
+        <p class="plan__price"><b>$15</b><span>/month</span></p>
+        <p class="plan__note">Billed yearly. For a weekly schedule.</p>
+        <ul class="plan__list">
+          <li class="on">AI highlight creation</li>
+          <li class="on">Preview generator</li>
+          <li class="on">Blur tool</li>
+          <li class="on">1080p export</li>
+          <li class="on">Multi-format export</li>
+          <li class="on">10 hours processing per month</li>
+          <li class="off">Priority processing</li>
+        </ul>
+        <a href="#start" class="btn btn--primary btn--full">Start 7-day trial</a>
+      </article>
+
+      <article class="plan plan--advanced">
+        <span class="plan__flag plan__flag--gold">Most advanced</span>
+        <h3 class="plan__name">Advanced</h3>
+        <p class="plan__price"><b>$24</b><span>/month</span></p>
+        <p class="plan__note">Billed yearly. For daily streamers and teams.</p>
+        <ul class="plan__list">
+          <li class="on">Unlimited AI highlight creation</li>
+          <li class="on">Preview generator</li>
+          <li class="on">Blur tool</li>
+          <li class="on">4K export</li>
+          <li class="on">Unlimited multi-format exports</li>
+          <li class="on">40 hours processing per month</li>
+          <li class="on">Priority processing</li>
+        </ul>
+        <a href="#start" class="btn btn--gold btn--full">Start 7-day trial</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUT 05 ================= -->
+<div class="cut cut--lr" style="--cut-angle:2.3deg"><span class="cut__line"></span></div>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="section section--quotes" id="testimonials">
+  <div class="glow glow--quotes" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="head head--center">
+      <h2 class="h2 h2--display reveal-clip">What our users say</h2>
+    </header>
+  </div>
+
+  <div class="marquee" data-marquee data-speed="52">
+    <div class="marquee__track">
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“I tried hiring an editor but it got expensive fast. This tool handles 80% of the work automatically. I just tweak and upload.”</blockquote>
+        <figcaption><span class="av av--photo"><img src="assets/avatars/pfp-01.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="av__meta"><b>Lucas R.</b><em>Streamer</em></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“The multi-format export is huge. One upload and I instantly get YouTube, Shorts and TikTok versions. No resizing headaches.”</blockquote>
+        <figcaption><span class="av" data-initials="DM"></span><span class="av__meta"><b>Daniel M.</b><em>Creator</em></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“I was missing so many good moments because I didn't have time to rewatch everything. This actually finds the hype parts better than I do.”</blockquote>
+        <figcaption><span class="av av--photo"><img src="assets/avatars/pfp-04.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="av__meta"><b>Jess C.</b><em>Editor</em></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“Six hour stream in, nine clips out, same night. My posting schedule stopped depending on how tired I was.”</blockquote>
+        <figcaption><span class="av" data-initials="AK"></span><span class="av__meta"><b>Aina K.</b><em>Streamer</em></span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="marquee marquee--reverse" data-marquee data-speed="46">
+    <div class="marquee__track">
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“The blur tool saved me twice already. I stream with my inbox open and never think about it any more.”</blockquote>
+        <figcaption><span class="av av--photo"><img src="assets/avatars/pfp-03.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="av__meta"><b>Marco R.</b><em>Streamer</em></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“The scores are the part I didn't expect. I can see which moments were actually strong instead of guessing.”</blockquote>
+        <figcaption><span class="av av--photo"><img src="assets/avatars/pfp-02.jpg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="av__meta"><b>Tara N.</b><em>Creator</em></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“I went from posting once a week to every day without adding a single hour of editing.”</blockquote>
+        <figcaption><span class="av" data-initials="SB"></span><span class="av__meta"><b>Sam B.</b><em>Streamer</em></span></figcaption>
+      </figure>
+      <figure class="quote">
+        <p class="quote__stars">★★★★★</p>
+        <blockquote>“Cuts land where I would have put them. That is the whole review, honestly.”</blockquote>
+        <figcaption><span class="av" data-initials="EV"></span><span class="av__meta"><b>Elena V.</b><em>Editor</em></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUT 06 ================= -->
+<div class="cut cut--rl" style="--cut-angle:-2.4deg"><span class="cut__line"></span></div>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="wrap wrap--narrow">
+    <header class="head head--center">
+      <p class="eyebrow">Answers</p>
+      <h2 class="h2 reveal-clip">Frequently asked questions</h2>
+    </header>
+
+    <div class="faq" data-faq>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false"><span>What does Ar/Cut actually do?</span><i></i></button>
+        <div class="faq__a"><div><p class="body">You upload a full stream or recording. Ar/Cut scans it, marks the strongest moments, cuts them into short clips, and exports them formatted for the platforms you post on.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false"><span>Does it work with Twitch and YouTube streams?</span><i></i></button>
+        <div class="faq__a"><div><p class="body">Yes. Paste a Twitch VOD or YouTube Live link, or upload the local recording from OBS as MP4, MOV or MKV. Files can run up to 12 hours each.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false"><span>Can I edit the clips after they're generated?</span><i></i></button>
+        <div class="faq__a"><div><p class="body">Yes. Every clip opens in the editor where you can move the in and out points, reframe, blur regions and swap the thumbnail before export.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false"><span>How fast is processing?</span><i></i></button>
+        <div class="faq__a"><div><p class="body">Around ten minutes for a six-hour stream. Pro and Advanced accounts skip the queue at peak times.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false"><span>Is my content secure?</span><i></i></button>
+        <div class="faq__a"><div><p class="body">Uploads are encrypted in transit and at rest, private to your account, and deleted from processing storage 30 days after export. Your footage is never used for training.</p></div></div>
+      </div>
+      <div class="faq__item">
+        <button class="faq__q" aria-expanded="false"><span>Is there a free plan?</span><i></i></button>
+        <div class="faq__a"><div><p class="body">Yes, 60 minutes of processing every month with no card required. Paid plans add longer exports, higher resolution and multi-format output.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CUT 07 ================= -->
+<div class="cut cut--lr" style="--cut-angle:-1.6deg"><span class="cut__line"></span></div>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="section section--start" id="start">
+  <div class="glow glow--start" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="start">
+      <header class="head head--center">
+        <h2 class="h2 h2--display reveal-clip">Start growing for free</h2>
+        <p class="lede">Upload your full stream and let the engine detect, cut and format your best moments automatically.</p>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><b data-count="6" data-suffix="h+">0</b><span>Average time saved per stream</span></div>
+        <div class="stat"><b data-count="9">0</b><span>Highlights per upload, on average</span></div>
+        <div class="stat"><b data-count="3">0</b><span>Formats: YouTube · Shorts · TikTok</span></div>
+        <div class="stat"><b data-count="10" data-prefix="&lt;" data-suffix=" min">0</b><span>Average processing time</span></div>
+      </div>
+
+      <div class="start__actions">
+        <a href="#" class="btn btn--primary btn--lg">Start free trial</a>
+        <p class="start__note">7-day free trial · No credit card required · Cancel anytime</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="assets/arcut-logo.png" alt="Ar/Cut" class="footer__logo">
+        <a class="footer__mail" href="mailto:hello@arcut.app">hello@arcut.app</a>
+        <p class="footer__status"><i></i>All systems operational</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="#top">Landing</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Pages">
+        <h4>All pages</h4>
+        <a href="#">Home</a>
+        <a href="#">Uploaded videos</a>
+        <a href="#">Video editor</a>
+        <a href="#">Subscription</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy policy</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Social">
+        <h4>Social</h4>
+        <a href="#">LinkedIn</a>
+        <a href="#">X</a>
+        <a href="#">Instagram</a>
+        <a href="#">Discord</a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 Ar/Cut. All rights reserved.</p>
+      <p><a href="#">Privacy policy</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script>
+/* Unicorn Studio hero scene */
+!function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.2.10/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();
+</script>
+<script src="js/cursor-trail.js?v=1787241529"></script>
+<script src="js/drift-wall.js?v=1787241529"></script>
+<script src="js/main.js?v=1787241529"></script>
+</body>
+</html>
